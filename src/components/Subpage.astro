@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Ticker from "./Ticker.astro";
+import Colophon from "./Colophon.astro";
+
+interface Entry {
+  title: string;
+  detail: string;
+  meta?: string;
+}
+
+interface Props {
+  lang: "es" | "en";
+  title: string;
+  eyebrow: string;
+  introduction: string;
+  entries: Entry[];
+  ticker: string[];
+  colophon: {
+    heading: string;
+    credits: string;
+    typefaces: string;
+  };
+  navigation: {
+    home: string;
+    experience: string;
+    projects: string;
+    courses: string;
+    interests: string;
+  };
+  visualTheme?: "experience" | "projects" | "courses" | "interests";
+}
+
+const { lang, title, eyebrow, introduction, entries, ticker, colophon, navigation, visualTheme = "interests" } = Astro.props;
+const prefix = lang === "es" ? "" : "/en";
+const visualFiles = {
+  experience: "/visual-experience.svg",
+  projects: "/visual-project.svg",
+  courses: "/visual-course.svg",
+  interests: "/visual-interest.svg",
+};
+const visual = visualFiles[visualTheme];
+---
+
+<BaseLayout lang={lang} title={`${title} | Lucía Castrillo Sánchez`} description={introduction}>
+  <Ticker items={ticker} />
+  <nav class="page-navigation subpage-navigation" aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
+    <a href={lang === "es" ? "/" : "/en/"}>{navigation.home}</a>
+    <a href={`${prefix}/experiencia/`}>{navigation.experience}</a>
+    <a href={`${prefix}/proyectos/`}>{navigation.projects}</a>
+    <a href={`${prefix}/cursos/`}>{navigation.courses}</a>
+    <a href={`${prefix}/intereses/`}>{navigation.interests}</a>
+    <a class="page-navigation__language" href={lang === "es" ? "/en/" : "/"}>
+      {lang === "es" ? "English" : "Español"}
+    </a>
+  </nav>
+
+  <header class="subpage-hero">
+    <div class="subpage-hero__visuals" aria-hidden="true">
+      <div class="subpage-hero__visual-track">
+        {[0, 1].map((copy) => (
+          <div class="subpage-hero__visual-copy">
+            {[0, 1, 2, 3].map((index) => (
+              <figure class:list={["subpage-hero__visual", `subpage-hero__visual--${index + 1}`]}>
+                <img src={visual} alt="" loading={copy === 0 && index === 0 ? "eager" : "lazy"} />
+              </figure>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="subpage-hero__eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="subpage-hero__introduction">{introduction}</p>
+  </header>
+
+  <section class="subpage-list" aria-label={title}>
+    {entries.map((entry, index) => (
+      <article class="subpage-entry reveal" data-reveal>
+        <span class="subpage-entry__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        {entry.meta && <p class="subpage-entry__meta">{entry.meta}</p>}
+        <h2>{entry.title}</h2>
+        <p>{entry.detail}</p>
+      </article>
+    ))}
+  </section>
+
+  <Colophon slot="footer" content={colophon} />
+</BaseLayout>

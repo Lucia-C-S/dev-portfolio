@@ -1,0 +1,21 @@
+---
+import Subpage from "../components/Subpage.astro";
+import { portfolio } from "../content/es/portfolio";
+---
+
+<Subpage
+  lang="es"
+  title="Cursos y certificaciones"
+  eyebrow="Formación continua"
+  introduction="Cursos, formación complementaria y certificaciones relacionadas con tecnología, liderazgo y impacto social."
+  entries={[
+    { meta: "Tecnología", title: "Ingeniería de Telecomunicación", detail: "Universidade de Vigo. Modalidad en inglés." },
+    { meta: "Liderazgo", title: "Mediación de conflictos", detail: "Formación complementaria aplicada al trabajo en equipo y la representación estudiantil." },
+    { meta: "Sostenibilidad", title: "ODS y Agenda 2030", detail: "Contenido formativo sobre cambio climático, sostenibilidad e impacto social." },
+    { meta: "Educación", title: "Talleres de robótica y herramientas digitales", detail: "Actividades desde primaria hasta ciclos medios y superiores de informática y telecomunicaciones." },
+  ]}
+  ticker={portfolio.ticker ?? []}
+  colophon={portfolio.colophon}
+  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses" }}
+  visualTheme="courses"
+/>

@@ -1,0 +1,20 @@
+---
+import Subpage from "../components/Subpage.astro";
+import { portfolio } from "../content/es/portfolio";
+---
+
+<Subpage
+  lang="es"
+  title="Proyectos"
+  eyebrow="Selección de trabajos"
+  introduction="Software, ingeniería espacial y proyectos con impacto real."
+  entries={portfolio.projects.items.map((project) => ({
+    title: project.title,
+    detail: `${project.problem} ${project.role} ${project.technology} ${project.result}`,
+    meta: "Proyecto",
+  }))}
+  ticker={portfolio.ticker ?? []}
+  colophon={portfolio.colophon}
+  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses" }}
+  visualTheme="projects"
+/>

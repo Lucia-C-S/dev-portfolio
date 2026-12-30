@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 900">
+  <rect width="700" height="900" fill="#eceae3"/>
+  <g fill="#0e0e0c">
+    <circle cx="350" cy="450" r="70"/>
+  </g>
+  <g fill="none" stroke="#0e0e0c" stroke-width="8">
+    <ellipse cx="350" cy="450" rx="260" ry="130"/>
+    <ellipse cx="350" cy="450" rx="130" ry="260"/>
+  </g>
+  <circle cx="350" cy="450" r="300" fill="none" stroke="#0e0e0c" stroke-width="4" stroke-dasharray="18 14"/>
+  <text x="350" y="820" fill="#0e0e0c" font-family="Arial" font-size="46" text-anchor="middle">INTERÉS</text>
+</svg>

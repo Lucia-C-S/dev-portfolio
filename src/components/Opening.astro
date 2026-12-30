@@ -1,0 +1,29 @@
+---
+const { lang } = Astro.props;
+---
+<div class="opening" id="opening" hidden aria-label={lang === "es" ? "Cuenta atrás" : "Countdown"}>
+  <div class="opening__film" aria-hidden="true"></div>
+  <div class="opening__countdown">
+    <span class="opening__ring opening__ring--three">3</span>
+    <span class="opening__ring opening__ring--two">2</span>
+    <span class="opening__ring opening__ring--one">1</span>
+  </div>
+  <div class="opening__frame" aria-hidden="true"></div>
+  <button type="button">{lang === "es" ? "Saltar" : "Skip"}</button>
+</div>
+<script is:inline>
+  (() => {
+    const el = document.getElementById("opening");
+    let seen = false;
+    try { seen = !!sessionStorage.getItem("opening"); sessionStorage.setItem("opening", "1"); } catch {}
+    if (seen || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.hidden = false;
+    const close = () => {
+      el.classList.add("is-closing");
+      setTimeout(() => { el.hidden = true; }, 180);
+    };
+    el.addEventListener("click", close);
+    addEventListener("keydown", (e) => e.key === "Escape" && close());
+    setTimeout(close, 4500);
+  })();
+</script>

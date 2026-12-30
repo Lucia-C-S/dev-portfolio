@@ -1,0 +1,43 @@
+---
+interface Props {
+  content: {
+    name: string;
+    title: string;
+    affiliation: string;
+    portraitAlt: string;
+    portrait?: string;
+    contactLink: string;
+    contactLabel: string;
+    contactValue: string;
+  };
+}
+
+const { content } = Astro.props;
+---
+
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover__masthead reveal" data-reveal aria-label="Portfolio">
+    <span>Portfolio</span>
+    <span>{content.affiliation}</span>
+  </div>
+
+  <h1 class="cover__name reveal reveal--title" data-reveal id="cover-title">
+    {content.name}
+  </h1>
+
+  <div class="cover__composition">
+    <div class="cover__introduction reveal" data-reveal>
+      <p class="cover__title">{content.title}</p>
+            <a class="cover__contact-link" href="#contacto">{content.contactLink}</a>
+    </div>
+
+    <div class="cover__portrait">
+      {content.portrait ? <img class="photo" src={content.portrait} alt={content.portraitAlt} /> : <span>{content.portraitAlt}</span>}
+    </div>
+  </div>
+
+  <p class="cover__contact">
+    <span>{content.contactLabel}</span>
+    <span>{content.contactValue}</span>
+  </p>
+</section>

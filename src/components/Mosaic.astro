@@ -1,0 +1,18 @@
+---
+const { cover, photos } = Astro.props;
+---
+<header class="mosaic">
+  <div class="mosaic__title">
+    <h1>{cover.name}</h1>
+    <p>{cover.title}</p>
+    <a href="#contacto">{cover.contactLink}</a>
+  </div>
+  {photos.map((p: { src: string; caption: string }, i: number) => (
+    <figure class={`mosaic__photo mosaic__photo--${i + 1}`}>
+      {p.src && <img class="photo" src={p.src} alt={p.caption} />}
+      <figcaption>{p.caption}</figcaption>
+    </figure>
+  ))}
+  {[1, 2, 3].map((n) => <div class={`mosaic__block mosaic__block--${n}`} aria-hidden="true"></div>)}
+  {[4, 5, 6, 7].map((n) => <div class={`mosaic__block mosaic__block--light mosaic__block--${n}`} aria-hidden="true"></div>)}
+</header>

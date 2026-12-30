@@ -1,0 +1,72 @@
+---
+import Opening from "./Opening.astro";
+import Ticker from "./Ticker.astro";
+import Mosaic from "./Mosaic.astro";
+import Story from "./Story.astro";
+import Contact from "./Contact.astro";
+import Cover from "./Cover.astro";
+import Colophon from "./Colophon.astro";
+import Editorial from "./Editorial.astro";
+import ProjectReport from "./ProjectReport.astro";
+import Trajectory from "./Trajectory.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { PortfolioContent } from "../content/types";
+
+interface Props {
+  content: PortfolioContent;
+  lang: "es" | "en";
+}
+
+const { content, lang } = Astro.props;
+const title = `Portfolio | ${content.cover.name}`;
+const description = `${content.cover.title}. ${content.cover.affiliation}.`;
+---
+
+<BaseLayout lang={lang} title={title} description={description}>
+  <Opening name={content.cover.name} lang={lang} />
+  <Ticker items={content.ticker} />
+  <nav class="page-navigation" aria-label={content.navigation.ariaLabel}>
+    <a href={lang === "es" ? "/" : "/en/"}>{lang === "es" ? "Inicio" : "Home"}</a>
+    <a href={lang === "es" ? "/experiencia/" : "/en/experiencia/"}>{lang === "es" ? "Experiencia" : "Experience"}</a>
+    <a href={lang === "es" ? "/proyectos/" : "/en/proyectos/"}>{lang === "es" ? "Proyectos" : "Projects"}</a>
+    <a href={lang === "es" ? "/cursos/" : "/en/cursos/"}>{lang === "es" ? "Cursos" : "Courses"}</a>
+    <a href={lang === "es" ? "/intereses/" : "/en/intereses/"}>{lang === "es" ? "Intereses" : "Interests"}</a>
+    <a class="page-navigation__language" href={lang === "es" ? "/en/" : "/"}>
+      {lang === "es" ? "English" : "Español"}
+    </a>
+  </nav>
+
+  <figure class="hero">
+    {content.hero && <img class="photo" src={content.hero} alt={`Fotografía de ${content.cover.name}`} fetchpriority="high" />}
+    <figcaption>{content.cover.name}</figcaption>
+  </figure>
+  {content.mosaic ? <Mosaic cover={content.cover} photos={content.mosaic} /> : <Cover content={content.cover} />}
+  <Editorial content={content.editorial} />
+
+  <section
+    class="projects"
+    id="proyectos"
+    aria-labelledby="projects-heading"
+  >
+    <h2 class="section-heading projects__heading" id="projects-heading">
+      {content.projects.heading}
+    </h2>
+    <div class="projects__list">
+      {
+        content.projects.items.map((project, index) => (
+          <ProjectReport
+            project={project}
+            fieldLabels={content.projects.fieldLabels}
+            imagePendingLabel={content.projects.imagePendingLabel}
+            index={index}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <Story news={content.news} chapters={content.chapters} />
+  <Trajectory content={content.trajectory} />
+  <Contact content={content.contact} />
+  <Colophon slot="footer" content={content.colophon} />
+</BaseLayout>

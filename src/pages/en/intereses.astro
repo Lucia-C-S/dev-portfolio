@@ -1,0 +1,6 @@
+---
+import Subpage from "../../components/Subpage.astro";
+import { portfolio } from "../../content/en/portfolio";
+---
+
+<Subpage lang="en" title="Other interests" eyebrow="Beyond work" introduction="Topics and activities that shape how I study, create and collaborate." entries={[{ meta: "Space", title: "Space exploration", detail: "Satellite communications, systems engineering and science communication." }, { meta: "Education", title: "Outreach and teaching", detail: "Practical workshops introducing robotics and digital tools." }, { meta: "Participation", title: "Student representation", detail: "Supporting student voice and multidisciplinary collaboration." }, { meta: "Impact", title: "Ethical technology", detail: "Social, environmental and human dimensions of artificial intelligence." }]} ticker={portfolio.ticker ?? []} colophon={portfolio.colophon} navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests" }} visualTheme="interests" />

@@ -1,0 +1,21 @@
+---
+interface Props {
+  content: {
+    heading: string;
+    introduction: string;
+    quote: string;
+  };
+}
+
+const { content } = Astro.props;
+---
+
+<section class="editorial reveal" data-reveal id="editorial" aria-labelledby="editorial-heading">
+  <h2 class="section-heading editorial__heading" id="editorial-heading">
+    {content.heading}
+  </h2>
+  <p class="editorial__introduction">{content.introduction}</p>
+  <blockquote class="editorial__quote">
+    <p>{content.quote}</p>
+  </blockquote>
+</section>

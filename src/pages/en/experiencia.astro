@@ -1,0 +1,6 @@
+---
+import Subpage from "../../components/Subpage.astro";
+import { portfolio } from "../../content/en/portfolio";
+---
+
+<Subpage lang="en" title="Experience" eyebrow="Professional and academic trajectory" introduction="Technical leadership, student representation and multidisciplinary work." entries={portfolio.trajectory.entries} ticker={portfolio.ticker ?? []} colophon={portfolio.colophon} navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests" }} visualTheme="experience" />

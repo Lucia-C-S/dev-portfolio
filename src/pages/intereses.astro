@@ -1,0 +1,21 @@
+---
+import Subpage from "../components/Subpage.astro";
+import { portfolio } from "../content/es/portfolio";
+---
+
+<Subpage
+  lang="es"
+  title="Otros intereses"
+  eyebrow="Más allá del trabajo"
+  introduction="Temas y actividades que acompañan mi forma de estudiar, crear y colaborar."
+  entries={[
+    { meta: "Espacio", title: "Exploración espacial", detail: "Telecomunicaciones satelitales, ingeniería de sistemas y divulgación científica." },
+    { meta: "Educación", title: "Divulgación y enseñanza", detail: "Talleres prácticos para acercar la robótica y las herramientas digitales a nuevas generaciones." },
+    { meta: "Participación", title: "Representación estudiantil", detail: "Defensa de la voz estudiantil y coordinación entre perfiles técnicos y académicos." },
+    { meta: "Impacto", title: "Tecnología ética", detail: "Interés por las dimensiones sociales, ambientales y humanas de la inteligencia artificial." },
+  ]}
+  ticker={portfolio.ticker ?? []}
+  colophon={portfolio.colophon}
+  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses" }}
+  visualTheme="interests"
+/>

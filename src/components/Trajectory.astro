@@ -1,0 +1,34 @@
+---
+interface Props {
+  content: {
+    heading: string;
+    entries: {
+      title: string;
+      detail: string;
+    }[];
+  };
+}
+
+const { content } = Astro.props;
+---
+
+<section
+  class="trajectory reveal"
+  data-reveal
+  id="trayectoria"
+  aria-labelledby="trajectory-heading"
+>
+  <h2 class="section-heading trajectory__heading" id="trajectory-heading">
+    {content.heading}
+  </h2>
+  <ul class="trajectory__list">
+    {
+      content.entries.map((entry) => (
+        <li class="trajectory__entry">
+          <h3>{entry.title}</h3>
+          <p>{entry.detail}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

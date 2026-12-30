@@ -1,0 +1,17 @@
+---
+interface Props {
+  content: {
+    heading: string;
+    credits: string;
+    typefaces: string;
+  };
+}
+
+const { content } = Astro.props;
+---
+
+<footer class="colophon" aria-labelledby="colophon-heading">
+  <h2 class="colophon__heading" id="colophon-heading">{content.heading}</h2>
+  <p>{content.credits}</p>
+  <p>{content.typefaces}</p>
+</footer>

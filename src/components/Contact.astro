@@ -1,0 +1,36 @@
+---
+interface Props {
+  content: {
+    heading: string;
+    introduction: string;
+    items: {
+      label: string;
+      value: string;
+      href?: string;
+    }[];
+  };
+}
+
+const { content } = Astro.props;
+---
+
+<section class="contact reveal" data-reveal id="contacto" aria-labelledby="contact-heading">
+  <h2 class="section-heading contact__heading" id="contact-heading">
+    {content.heading}
+  </h2>
+  <p class="contact__introduction">{content.introduction}</p>
+  <ul class="contact__list">
+    {
+      content.items.map((item) => (
+        <li>
+          <span>{item.label}</span>
+          {item.href ? (
+            <a href={item.href}>{item.value}</a>
+          ) : (
+            <span>{item.value}</span>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

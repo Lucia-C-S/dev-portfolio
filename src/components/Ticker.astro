@@ -1,0 +1,11 @@
+---
+const { items = [] } = Astro.props;
+---
+<aside class="ticker" aria-label="Titulares sobre Lucía">
+  <div class="ticker__track">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy ? "true" : undefined}>{items.map((t: string) => <li>{t}</li>)}</ul>
+    ))}
+  </div>
+  <label class="ticker__pause"><input type="checkbox" aria-label="Pausar titulares" /><span aria-hidden="true">II</span></label>
+</aside>

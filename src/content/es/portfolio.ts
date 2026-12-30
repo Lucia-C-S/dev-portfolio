@@ -1,0 +1,105 @@
+import type { PortfolioContent } from "../types";
+
+export const portfolio = {
+  cover: {
+    name: "Lucía Castrillo Sánchez",
+    title: "Estudiante de Ingeniería de Tecnologías de Telecomunicación",
+    affiliation: "Universidade de Vigo · modalidad en inglés",
+    portrait: "",
+    portraitAlt: "Retrato de Lucía",
+    contactLink: "Ir a contacto",
+    contactLabel: "Correo electrónico",
+    contactValue: "[PENDIENTE]",
+  },
+  navigation: {
+    ariaLabel: "Navegación principal",
+    editorial: "Editorial",
+    projects: "Reportajes",
+    trajectory: "Trayectoria",
+    contact: "Contacto",
+  },
+  editorial: {
+    heading: "Sobre mí",
+    introduction: "Diseño el software y dirijo el equipo. Estudio Ingeniería de Telecomunicación en inglés y soy CEO y jefa de Software de UVigo SpaceLab.",
+    quote: "Mi propósito es ayudar a otros.",
+  },
+  projects: {
+    heading: "Reportajes",
+    imagePendingLabel: "Imagen pendiente",
+    fieldLabels: {
+      problem: "Problema",
+      role: "Mi función",
+      technology: "Tecnología",
+      result: "Resultado",
+    },
+    items: [
+      {
+        title: "[PENDIENTE]",
+        problem: "[PENDIENTE]",
+        role: "[PENDIENTE]",
+        technology: "[PENDIENTE]",
+        result: "[PENDIENTE]",
+        imageAlt: "Imagen pendiente del proyecto [PENDIENTE]",
+      },
+      {
+        title: "[PENDIENTE]",
+        problem: "[PENDIENTE]",
+        role: "[PENDIENTE]",
+        technology: "[PENDIENTE]",
+        result: "[PENDIENTE]",
+        imageAlt: "Imagen pendiente del proyecto [PENDIENTE]",
+      },
+    ],
+  },
+  trajectory: {
+    heading: "Trayectoria",
+    entries: [
+      { title: "UVigo SpaceLab", detail: "CEO y jefa del departamento de Software: liderazgo, negociación, equipos multidisciplinares y planificación estratégica. Pósteres científicos en SSSIF 2026 y NewSpace 2026." },
+      { title: "Representación estudiantil", detail: "Vicepresidencia de la Delegación de Alumnos de Teleco. Consejo Estatal de Estudiantes de Telecomunicaciones. Secretaría y vocalía de la Coordinación de Campus de Vigo." },
+      { title: "Foro Tecnolóxico de Emprego", detail: "Colaboradora en la XXV edición y coordinadora de asistencia en la XXVI." },
+      { title: "Proyectos europeos", detail: "Erasmus+ ENGood y eXcape, y BIP NextGen: impacto ético, social y medioambiental de la tecnología y la IA." },
+      { title: "Formación complementaria", detail: "Mediación de conflictos, finanzas, ODS y Agenda 2030, feminismo, cambio climático, investigación y sostenibilidad." },
+      { title: "Competencias", detail: "C, Java, ensamblador ARM, VHDL, HTML, CSS, LaTeX. Liderazgo, pensamiento crítico y trabajo en equipo." },
+      { title: "Idiomas", detail: "Español y gallego nativos. Inglés B2 con nivel C1. Alemán y francés básicos." },
+    ],
+  },
+  ticker: ["CEO de UVigo SpaceLab", "Jefa de Software", "Pósteres en SSSIF 2026 y NewSpace 2026", "Premio Extraordinario de Bachillerato", "Talleres de robótica y herramientas digitales", "Mi propósito: ayudar a otros"],
+  hero: "",
+  mosaic: [
+    { src: "", caption: "Retrato" },
+    { src: "", caption: "SSSIF 2026" },
+    { src: "", caption: "NewSpace 2026" },
+    { src: "", caption: "Talleres" },
+    { src: "", caption: "Premios" },
+  ],
+  news: {
+    kicker: "SSSIF 2026",
+    heading: "SLAP: hablar con un satélite",
+    text: "Mi póster presenta el desarrollo del protocolo SLAP, basado en los estándares PUS, para la transmisión y recepción de telecomandos y telemetría.",
+    ground: "Tierra",
+    space: "Satélite",
+    up: "Telecomandos",
+    down: "Telemetría",
+    image: "",
+  },
+  chapters: [
+    { id: "premios", heading: "Antes de la universidad", items: ["Premio Extraordinario de Educación Secundaria Obligatoria, 2022", "Premio Extraordinario de Bachillerato"] },
+    { id: "talleres", heading: "Enseñar para acercar", text: "Talleres de robótica y herramientas digitales, desde primaria hasta ciclos medios y superiores de informática y telecomunicaciones.", items: [] },
+    { id: "expediente", heading: "Tres premios al expediente", items: ["MEGABAU 2024", "Mejores expedientes de entrada en la EET, 2024", "Excelencia académica al inicio del grado, UVigo 2024/2025"] },
+  ],
+  contact: {
+    heading: "Contacto",
+    introduction: "Si su proyecto necesita criterio técnico y coordinación, hablemos.",
+    items: [
+      { label: "Correo electrónico", value: "[PENDIENTE]" },
+      { label: "LinkedIn", value: "[PENDIENTE]" },
+      { label: "GitHub", value: "[PENDIENTE]" },
+      { label: "CV en PDF", value: "[PENDIENTE]" },
+    ],
+  },
+  colophon: {
+    heading: "Colofón",
+    credits: "Portfolio creado con Astro, TypeScript y CSS propio.",
+    typefaces: "Tipografías: Newsreader y Archivo, alojadas en el proyecto.",
+  },
+} satisfies PortfolioContent;

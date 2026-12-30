@@ -1,0 +1,52 @@
+---
+import type { PortfolioContent } from "../content/types";
+
+interface Props {
+  project: PortfolioContent["projects"]["items"][number];
+  fieldLabels: PortfolioContent["projects"]["fieldLabels"];
+  imagePendingLabel: string;
+  index: number;
+}
+
+const { project, fieldLabels, imagePendingLabel, index } = Astro.props;
+const layout = index % 2 === 0 ? "image-right" : "image-left";
+const projectHeadingId = `project-heading-${index + 1}`;
+---
+
+<article
+  class:list={["project-report", `project-report--${layout}`, "reveal"]}
+  data-reveal
+  aria-labelledby={projectHeadingId}
+>
+  <header class="project-report__header">
+    <span class="project-report__number" aria-hidden="true">
+      {String(index + 1).padStart(2, "0")}
+    </span>
+    <h3 class="project-report__title" id={projectHeadingId}>{project.title}</h3>
+  </header>
+
+  <figure class="project-report__figure">
+    <div class="project-report__image">
+      {project.image ? <img class="photo" src={project.image} alt={project.imageAlt} loading="lazy" /> : <span>{imagePendingLabel}</span>}
+    </div>
+  </figure>
+
+  <dl class="project-report__facts">
+    <div>
+      <dt>{fieldLabels.problem}</dt>
+      <dd>{project.problem}</dd>
+    </div>
+    <div>
+      <dt>{fieldLabels.role}</dt>
+      <dd>{project.role}</dd>
+    </div>
+    <div>
+      <dt>{fieldLabels.technology}</dt>
+      <dd>{project.technology}</dd>
+    </div>
+    <div>
+      <dt>{fieldLabels.result}</dt>
+      <dd>{project.result}</dd>
+    </div>
+  </dl>
+</article>

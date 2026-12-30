@@ -1,0 +1,28 @@
+---
+import type { PortfolioContent } from "../content/types";
+type Props = Pick<PortfolioContent, "news" | "chapters">;
+const { news, chapters = [] } = Astro.props;
+---
+{news && (
+  <section class="scene news" id="noticia" aria-labelledby="news-h">
+    <p>{news.kicker}</p>
+    <h2 class="scene__title" id="news-h">{news.heading}</h2>
+    <p class="scene__text">{news.text}</p>
+    <div class="link">
+      <strong>{news.ground}</strong>
+      <div>
+        <p class="link__up">{news.up} <span aria-hidden="true">→</span></p>
+        <p class="link__down"><span aria-hidden="true">←</span> {news.down}</p>
+      </div>
+      <strong>{news.space}</strong>
+    </div>
+    {news.image && <img class="photo" src={news.image} alt={news.heading} loading="lazy" />}
+  </section>
+)}
+{chapters.map((c) => (
+  <section class="scene" id={c.id} aria-labelledby={`${c.id}-h`}>
+    <h2 class="scene__title" id={`${c.id}-h`}>{c.heading}</h2>
+    {c.text && <p class="scene__text">{c.text}</p>}
+    <ol class="credits">{c.items.map((i) => <li>{i}</li>)}</ol>
+  </section>
+))}
