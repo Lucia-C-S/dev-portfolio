@@ -3,4 +3,19 @@ import Subpage from "../../components/Subpage.astro";
 import { portfolio } from "../../content/en/portfolio";
 ---
 
-<Subpage lang="en" title="Courses and certifications" eyebrow="Continuous learning" introduction="Courses and complementary training in technology, leadership and social impact." entries={[{ meta: "Technology", title: "Telecommunications Engineering", detail: "University of Vigo. English-taught programme." }, { meta: "Leadership", title: "Conflict mediation", detail: "Complementary training for teamwork and student representation." }, { meta: "Sustainability", title: "SDGs and the 2030 Agenda", detail: "Training on climate change, sustainability and social impact." }]} ticker={portfolio.ticker ?? []} colophon={portfolio.colophon} navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests" }} visualTheme="courses" />
+<Subpage
+  lang="en"
+  title="Courses and certifications"
+  eyebrow="Continuous learning"
+  introduction="Courses and complementary training in technology, leadership and social impact."
+  entries={[
+    { meta: "Leadership", title: "Conflict mediation", detail: "Training in interests, impartiality and sustainable agreements." },
+    { meta: "Sustainability", title: "SDGs and the 2030 Agenda", detail: "Training on climate change, sustainability and social impact." },
+    { meta: "European project", title: "Erasmus+ ENGood and eXcape", detail: "Ethical, social and environmental impact of technology and artificial intelligence." },
+    { meta: "Blended Intensive Programme", title: "BIP NextGen", detail: "Interdisciplinary analysis of technological decisions with universities in several countries." },
+  ]}
+  ticker={portfolio.ticker ?? []}
+  colophon={portfolio.colophon}
+  navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests", reports: "Reports" }}
+  visualTheme="courses"
+/>

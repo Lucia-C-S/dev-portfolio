@@ -3,6 +3,13 @@ import type { PortfolioContent } from "../content/types";
 type Props = Pick<PortfolioContent, "news" | "chapters">;
 const { news, chapters = [] } = Astro.props;
 ---
+{chapters.filter((c) => c.id === "expediente").map((c) => (
+  <section class="scene" id={c.id} aria-labelledby={`${c.id}-h`}>
+    <h2 class="scene__title" id={`${c.id}-h`}>{c.heading}</h2>
+    {c.text && <p class="scene__text">{c.text}</p>}
+    <ol class="credits">{c.items.map((i) => <li>{i}</li>)}</ol>
+  </section>
+))}
 {news && (
   <section class="scene news" id="noticia" aria-labelledby="news-h">
     <p>{news.kicker}</p>
@@ -19,7 +26,7 @@ const { news, chapters = [] } = Astro.props;
     {news.image && <img class="photo" src={news.image} alt={news.heading} loading="lazy" />}
   </section>
 )}
-{chapters.map((c) => (
+{chapters.filter((c) => c.id !== "expediente").map((c) => (
   <section class="scene" id={c.id} aria-labelledby={`${c.id}-h`}>
     <h2 class="scene__title" id={`${c.id}-h`}>{c.heading}</h2>
     {c.text && <p class="scene__text">{c.text}</p>}

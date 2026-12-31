@@ -1,0 +1,21 @@
+---
+interface Props {
+  heading: string;
+  lang: "es" | "en";
+  items: { date: string; outlet: string; text: string; href: string }[];
+}
+const { heading, lang, items } = Astro.props;
+const format = new Intl.DateTimeFormat(lang === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const sorted = [...items].sort((a, b) => b.date.localeCompare(a.date));
+---
+<section class="press" id="proyectos" aria-labelledby="press-heading">
+  <h2 class="section-heading" id="press-heading">{heading}</h2>
+  <ol class="credits">
+    {sorted.map((n) => (
+      <li>
+        <p class="press__meta"><time datetime={n.date}>{format.format(new Date(n.date))}</time> · {n.outlet}</p>
+        <a href={n.href} target="_blank" rel="noopener">{n.text}</a>
+      </li>
+    ))}
+  </ol>
+</section>

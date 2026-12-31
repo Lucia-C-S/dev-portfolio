@@ -8,9 +8,16 @@ import { portfolio } from "../content/es/portfolio";
   title="Experiencia"
   eyebrow="Trayectoria profesional y académica"
   introduction="Liderazgo técnico, representación estudiantil y trabajo multidisciplinar."
-  entries={portfolio.trajectory.entries}
+  entries={[
+    portfolio.trajectory.entries[0],
+    {
+      title: "Representación estudiantil",
+      detail: "DAAT — Vicepresidenta de la Delegación de Alumnos de la Escola de Enxeñaría de Telecomunicación. CEET — Miembro del Consejo Estatal de Estudiantes de Telecomunicaciones. CEUVi — Secretaria y vocal de la Coordinación de Campus de Vigo del Consejo de Estudiantes de la Universidade de Vigo.",
+    },
+    portfolio.trajectory.entries[4],
+  ]}
   ticker={portfolio.ticker ?? []}
   colophon={portfolio.colophon}
-  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses" }}
+  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses", reports: "Reportajes" }}
   visualTheme="experience"
 />

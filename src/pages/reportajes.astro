@@ -1,0 +1,22 @@
+---
+import Subpage from "../components/Subpage.astro";
+import { portfolio } from "../content/es/portfolio";
+---
+<Subpage
+  lang="es"
+  title="Reportajes"
+  eyebrow="Prensa y reconocimiento"
+  introduction="Noticias y publicaciones sobre mi trayectoria académica y profesional, ordenadas de más reciente a más antigua."
+  entries={[...(portfolio.press ?? [])].sort((a, b) => b.date.localeCompare(a.date)).map((item) => ({
+    meta: `${new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(item.date))} · ${item.outlet}`,
+    title: item.text,
+    detail: "",
+    href: item.href,
+    textHeading: true,
+  }))}
+  ticker={portfolio.ticker ?? []}
+  colophon={portfolio.colophon}
+  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses", reports: "Reportajes" }}
+  visualTheme="reports"
+  linkLabel="Leer reportaje"
+/>

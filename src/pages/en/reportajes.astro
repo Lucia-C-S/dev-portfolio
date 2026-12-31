@@ -1,0 +1,22 @@
+---
+import Subpage from "../../components/Subpage.astro";
+import { portfolio } from "../../content/en/portfolio";
+---
+<Subpage
+  lang="en"
+  title="Reports"
+  eyebrow="Press and recognition"
+  introduction="News and publications covering my academic and professional trajectory, from newest to oldest."
+  entries={[...(portfolio.press ?? [])].sort((a, b) => b.date.localeCompare(a.date)).map((item) => ({
+    meta: `${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(item.date))} · ${item.outlet}`,
+    title: item.text,
+    detail: "",
+    href: item.href,
+    textHeading: true,
+  }))}
+  ticker={portfolio.ticker ?? []}
+  colophon={portfolio.colophon}
+  navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests", reports: "Reports" }}
+  visualTheme="reports"
+  linkLabel="Read report"
+/>

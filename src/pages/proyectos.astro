@@ -7,14 +7,24 @@ import { portfolio } from "../content/es/portfolio";
   lang="es"
   title="Proyectos"
   eyebrow="Selección de trabajos"
-  introduction="Software, ingeniería espacial y proyectos con impacto real."
-  entries={portfolio.projects.items.map((project) => ({
-    title: project.title,
-    detail: `${project.problem} ${project.role} ${project.technology} ${project.result}`,
-    meta: "Proyecto",
-  }))}
+  introduction="Ingeniería espacial, software, electrónica y diseño web."
+  entries={[
+    {
+      meta: "Misión BIXO · SSSIF 2026",
+      title: "SLAP, SpaceLab Application Protocol",
+      detail: "",
+      facts: [
+        { label: "Problema", value: "El SpaceLab Application Protocol (SLAP) se ha definido para cubrir la necesidad de un protocolo dedicado a la capa de aplicación responsable del intercambio estructurado de servicios, mensajes y formatos de datos entre una entidad emisora y otra receptora." },
+        { label: "Mi función", value: "Diseñar una capa de abstracción específica de misión que garantiza una definición uniforme de servicios, una semántica consistente de mensajes y una representación determinista de datos entre todos los nodos participantes." },
+        { label: "Tecnología", value: "SLAP se basa en el estándar ECSS PUS y hereda la estructura de paquete de CCSDS SPP, las cabeceras primaria y secundaria y los campos de control a nivel de paquete." },
+        { label: "Resultado", value: "Permite interacciones estandarizadas de comando y telemetría, separación clara de servicios funcionales, interoperabilidad entre ordenadores a bordo heterogéneos y comportamiento controlado tanto para operaciones autónomas como iniciadas desde tierra." },
+      ],
+    },
+    { meta: "Premiado en la feria de ciencias de Cambre", title: "Compost.IA", detail: "Proyecto tecnológico orientado al compostaje y la gestión de residuos mediante inteligencia artificial y análisis de datos." },
+    { meta: "Storytelling", title: "Abandoned but not forgotten", detail: "Relato sobre el equipamiento de la NASA abandonado en la Luna y Marte.", href: "https://github.com/Lucia-C-S/Abandoned-but-not-forgotten" },
+  ]}
   ticker={portfolio.ticker ?? []}
   colophon={portfolio.colophon}
-  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses" }}
+  navigation={{ home: "Inicio", experience: "Experiencia", projects: "Proyectos", courses: "Cursos", interests: "Intereses", reports: "Reportajes" }}
   visualTheme="projects"
 />

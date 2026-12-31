@@ -3,4 +3,17 @@ import Subpage from "../../components/Subpage.astro";
 import { portfolio } from "../../content/en/portfolio";
 ---
 
-<Subpage lang="en" title="Projects" eyebrow="Selected work" introduction="Software, space engineering and projects with real impact." entries={portfolio.projects.items.map((project) => ({ title: project.title, detail: `${project.problem} ${project.role} ${project.technology} ${project.result}`, meta: "Project" }))} ticker={portfolio.ticker ?? []} colophon={portfolio.colophon} navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests" }} visualTheme="projects" />
+<Subpage lang="en" title="Projects" eyebrow="Selected work" introduction="Space engineering, software and projects with real impact." entries={[
+  {
+    meta: "BIXO mission · SSSIF 2026",
+    title: "SLAP, SpaceLab Application Protocol",
+    detail: "",
+    facts: [
+      { label: "Problem", value: "The SpaceLab Application Protocol (SLAP) has been defined to address the need for a dedicated application-layer protocol responsible for the structured exchange of services, messages and data formats between a sending and a receiving entity." },
+      { label: "My role", value: "Define a mission-specific abstraction layer that ensures uniform service definition, consistent message semantics and deterministic data representation across all participating nodes." },
+      { label: "Technology", value: "SLAP is strongly based on ECSS PUS and inherits the CCSDS Space Packet Protocol packet structure, primary and secondary headers, and packet-level control fields." },
+      { label: "Result", value: "SLAP enables standardized command and telemetry interactions, clear separation of functional services, interoperability between heterogeneous onboard computers, and controlled behaviour for autonomous and ground-initiated operations." },
+    ],
+  },
+  ...portfolio.projects.items.slice(2).map((project) => ({ title: project.title, detail: `${project.problem} ${project.role} ${project.technology} ${project.result}`, meta: "Project" })),
+]} ticker={portfolio.ticker ?? []} colophon={portfolio.colophon} navigation={{ home: "Home", experience: "Experience", projects: "Projects", courses: "Courses", interests: "Interests", reports: "Reports" }} visualTheme="projects" />

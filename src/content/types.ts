@@ -52,6 +52,7 @@ export interface PortfolioContent {
   ticker?: string[];
   hero?: string;
   mosaic?: { src: string; caption: string }[];
+  press?: { date: string; outlet: string; text: string; href: string }[];
   contact: {
     heading: string;
     introduction: string;

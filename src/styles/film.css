@@ -9,7 +9,7 @@
 .opening__ring--three { animation: countdown-number 1s .20s steps(1) forwards, vintage-shake .11s .20s steps(2) 9 both; }
 .opening__ring--two { animation: countdown-number 1s 1.35s steps(1) forwards, vintage-shake .11s 1.35s steps(2) 9 both; }
 .opening__ring--one { animation: countdown-number 1s 2.50s steps(1) forwards, vintage-shake .11s 2.50s steps(2) 9 both; }
-.opening__frame { position: absolute; z-index: 4; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: action-flash .72s 3.65s cubic-bezier(.12,.7,.2,1) forwards; box-shadow: inset 0 0 10vw 2vw #fff; }
+.opening__frame { position: absolute; z-index: 4; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: action-flash .36s 3.65s cubic-bezier(.12,.7,.2,1) forwards; box-shadow: inset 0 0 10vw 2vw #fff; }
 .opening button { position: absolute; z-index: 10; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); padding: .8rem 1.2rem; background: #080808; color: #f6f5f0; border: 1px solid #f6f5f0; }
 .opening.is-closing { animation: opening-close .18s ease forwards; }
 @keyframes countdown-number { 0% { opacity: 0; transform: scale(.72); filter: blur(.18rem); } 8%, 82% { opacity: 1; transform: scale(1); filter: blur(0); } 100% { opacity: 0; transform: scale(1.08); filter: blur(.12rem); } }

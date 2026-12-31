@@ -7,6 +7,9 @@ interface Entry {
   title: string;
   detail: string;
   meta?: string;
+  href?: string;
+  facts?: { label: string; value: string }[];
+  textHeading?: boolean;
 }
 
 interface Props {
@@ -27,17 +30,20 @@ interface Props {
     projects: string;
     courses: string;
     interests: string;
+    reports: string;
   };
-  visualTheme?: "experience" | "projects" | "courses" | "interests";
+  visualTheme?: "experience" | "projects" | "courses" | "interests" | "reports";
+  linkLabel?: string;
 }
 
-const { lang, title, eyebrow, introduction, entries, ticker, colophon, navigation, visualTheme = "interests" } = Astro.props;
+const { lang, title, eyebrow, introduction, entries, ticker, colophon, navigation, visualTheme = "interests", linkLabel } = Astro.props;
 const prefix = lang === "es" ? "" : "/en";
 const visualFiles = {
   experience: "/visual-experience.svg",
   projects: "/visual-project.svg",
   courses: "/visual-course.svg",
   interests: "/visual-interest.svg",
+  reports: "/visual-report.svg",
 };
 const visual = visualFiles[visualTheme];
 ---
@@ -50,6 +56,7 @@ const visual = visualFiles[visualTheme];
     <a href={`${prefix}/proyectos/`}>{navigation.projects}</a>
     <a href={`${prefix}/cursos/`}>{navigation.courses}</a>
     <a href={`${prefix}/intereses/`}>{navigation.interests}</a>
+    <a href={`${prefix}/reportajes/`}>{navigation.reports}</a>
     <a class="page-navigation__language" href={lang === "es" ? "/en/" : "/"}>
       {lang === "es" ? "English" : "Español"}
     </a>
@@ -76,11 +83,22 @@ const visual = visualFiles[visualTheme];
 
   <section class="subpage-list" aria-label={title}>
     {entries.map((entry, index) => (
-      <article class="subpage-entry reveal" data-reveal>
+      <article class:list={["subpage-entry", "reveal", entry.textHeading && "subpage-entry--text-heading"]} data-reveal>
         <span class="subpage-entry__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         {entry.meta && <p class="subpage-entry__meta">{entry.meta}</p>}
         <h2>{entry.title}</h2>
-        <p>{entry.detail}</p>
+        {entry.detail && <p>{entry.detail}</p>}
+        {entry.facts && (
+          <dl class="subpage-entry__facts">
+            {entry.facts.map((fact) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {entry.href && <p><a href={entry.href}>{linkLabel ?? (lang === "es" ? "Leer reportaje" : "Read report")}</a></p>}
       </article>
     ))}
   </section>
